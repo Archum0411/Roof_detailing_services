@@ -1,37 +1,36 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 const services = [
   {
-    icon: 'roof',
-    title: 'Roof Installation & Replacement',
-    text: 'Complete roof installation and replacement with carefully selected materials for lasting protection.',
+    id: 'roofing-take-offs',
+    icon: 'ruler',
+    title: 'Roofing Take-Offs',
+    text: 'Professional measurement services for all roofing systems with precision material calculations.',
+    features: ['Precise material breakdown', 'Smart waste calculation', '24–48 hour turnaround', 'All roof types supported'],
   },
   {
-    icon: 'repair',
-    title: 'Roof Repair & Leak Protection',
-    text: 'Targeted diagnosis and dependable repairs to stop leaks and prevent further roof damage.',
+    id: 'cladding-take-offs',
+    icon: 'panel',
+    title: 'Cladding Take-Offs',
+    text: 'Accurate measurements for siding, panels, and composite cladding systems.',
+    features: ['Detailed material measurements', 'Installation-ready layouts', 'Accurate cost estimation', 'Residential & commercial'],
   },
-  {
-    icon: 'home',
-    title: 'Residential Roofing',
-    text: 'Practical roofing solutions designed around your home, budget, and long-term comfort.',
-  },
-  {
-    icon: 'building',
-    title: 'Commercial & Industrial',
-    text: 'Reliable roofing support for offices, warehouses, retail properties, and other commercial sites.',
-  },
-  {
-    icon: 'inspect',
-    title: 'Roof Inspection & Maintenance',
-    text: 'Scheduled inspections and maintenance that help identify issues before they become costly repairs.',
-  },
-  {
-    icon: 'shield',
-    title: 'Waterproofing & Coating',
-    text: 'Protective coatings and waterproofing systems that improve durability and surface performance.',
-  },
+]
+
+const roofingIncluded = [
+  ['Roof area measurements', 'Detailed measurements prepared from the project plans you provide.'],
+  ['Material breakdown', 'Organized quantities to support ordering and project planning.'],
+  ['Waste calculation', 'Practical waste allowances based on roof type and project requirements.'],
+  ['Roofing systems', 'Take-offs for residential, commercial, and industrial roof types.'],
+]
+
+const claddingIncluded = [
+  ['Cladding Areas (Net/Gross)', 'Accurate wall coverage calculations with waste factors.'],
+  ['Battens & Framing', 'Complete support structure requirements.'],
+  ['Vertical + Horizontal Panel Layouts', 'Optimised cutting patterns to minimise waste.'],
+  ['Door/Window Deductions', 'Precise openings accounting for reveals and trims.'],
+  ['Flashing + Trim Schedules', 'All corners, junctions, and weatherproofing components.'],
 ]
 
 const projects = [
@@ -47,8 +46,8 @@ const projects = [
   },
   {
     image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85',
-    title: 'Exterior Finishing Project',
-    type: 'Detailing',
+    title: 'Cladding Panel Take-Off',
+    type: 'Cladding',
   },
 ]
 
@@ -57,6 +56,10 @@ const currentYear = 2026
 function Icon({ name, size = 24 }) {
   const paths = {
     roof: <><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10v10h13V10M9 20v-6h6v6" /></>,
+    ruler: <><path d="m4 7 3-3 13 13-3 3L4 7Z" /><path d="m8 8 2-2M11 11l2-2M14 14l2-2M17 17l2-2" /></>,
+    panel: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 8h8v8H8z" /></>,
+    layers: <><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></>,
+    wrench: <><path d="M14.7 6.3a4 4 0 0 0-5-5l2.1 2.1-2.8 2.8-2.1-2.1a4 4 0 0 0 5 5l7.3 7.3a2.1 2.1 0 0 0 3-3z" /><path d="m3 21 5-5" /></>,
     repair: <><path d="M14.7 6.3a4 4 0 0 0-5-5l2.1 2.1-2.8 2.8-2.1-2.1a4 4 0 0 0 5 5l7.3 7.3a2.1 2.1 0 0 0 3-3z" /><path d="M5 21h7" /></>,
     home: <><path d="m3 11 9-8 9 8" /><path d="M5 10v11h14V10M9 21v-7h6v7" /></>,
     building: <><path d="M3 21V7l9-4 9 4v14M3 21h18M7 9h2M7 13h2M7 17h2M15 9h2M15 13h2M15 17h2" /></>,
@@ -74,10 +77,104 @@ function Icon({ name, size = 24 }) {
   )
 }
 
+function ServiceDetail({ service, onQuoteSubmit, quoteSent }) {
+  const isRoofing = service.id === 'roofing-take-offs'
+  const included = isRoofing ? roofingIncluded : claddingIncluded
+
+  return (
+    <main className="detail-page">
+      <section className="detail-hero">
+        <div className="container detail-hero-content">
+          <p className="eyebrow">{isRoofing ? 'Roof measurement & estimating' : 'Cladding measurement & estimating'}</p>
+          <h1>{service.title}</h1>
+          <p>{isRoofing ? 'Fast, accurate roof measurements & BOQs' : 'Accurate cladding measurements, layouts & material schedules'}</p>
+          <div className="hero-actions">
+            <a className="button button-accent" href="#quote">Get Started</a>
+            <a className="button sample-button" href="#sample-report">View Sample Report</a>
+          </div>
+        </div>
+      </section>
+
+      {isRoofing ? (
+        <section className="detail-content container">
+          <p className="eyebrow">Roofing estimates</p>
+          <h2>Colorbond Roofing Take-Offs &amp; Estimates</h2>
+          <p><strong>Colorbond roofing</strong> is a popular choice for Australian homes and commercial buildings, valued for its durability, weather resistance, and sleek appearance. With a wide range of colours and profiles, Colorbond steel suits modern and traditional designs, making it a versatile option for new builds and renovations.</p>
+          <h3>Expert Colorbond Roofing Take-Off Services</h3>
+          <p>Get precise measurements and material calculations tailored to your Colorbond roofing project. Our take-offs help you prepare accurate estimates for residential, commercial, and industrial work, plan materials efficiently, and reduce costly surprises. Clear, detailed reporting helps you move forward with confidence.</p>
+          <h3>Expert Take-Offs for Colorbond Roofing Projects</h3>
+          <p>Receive detailed material calculations and practical waste allowances for your Colorbond roof. Submit your plans in any common format and request a project estimate. We aim for a 24–48 hour turnaround, depending on project scope and plan complexity.</p>
+        </section>
+      ) : (
+        <>
+          <section className="cladding-features">
+            <div className="container cladding-feature-grid">
+              <article><span className="feature-icon blue"><Icon name="layers" size={23} /></span><h3>Facade Complexity</h3><p>Multi-layer systems &amp; reveals</p></article>
+              <article><span className="feature-icon purple"><Icon name="ruler" size={23} /></span><h3>Rainscreens</h3><p>Cavity &amp; ventilation gaps</p></article>
+              <article><span className="feature-icon violet"><Icon name="panel" size={23} /></span><h3>Battens</h3><p>Vertical &amp; horizontal framing</p></article>
+              <article><span className="feature-icon cyan"><Icon name="wrench" size={23} /></span><h3>Custom Flashings</h3><p>Corner trims &amp; transitions</p></article>
+            </div>
+          </section>
+          <section className="detail-included">
+            <div className="container">
+              <h2>What&apos;s Included in Your Cladding Take-Off</h2>
+              <div className="included-list">
+                {included.map(([title, description]) => (
+                  <article key={title}><span className="included-check">✓</span><div><h3>{title}</h3><p>{description}</p></div></article>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
+      <section className="detail-report" id="sample-report">
+        <div className="container report-grid">
+          <div>
+            <p className="eyebrow">Clear project information</p>
+            <h2>{isRoofing ? 'A take-off you can estimate from.' : 'Layouts and quantities ready for planning.'}</h2>
+            <p>{isRoofing ? 'A roofing report organizes measured areas and material quantities to help you prepare a project estimate.' : 'Cladding reports bring together measured areas, framing requirements, panel layouts, opening deductions, and trim schedules.'}</p>
+          </div>
+          <div className="report-card">
+            <h3>{isRoofing ? 'Roofing Take-Off' : 'Cladding Take-Off'}</h3>
+            {included.map(([title]) => <div key={title}><Icon name="check" size={18} /><span>{title}</span></div>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="detail-quote" id="quote">
+        <div className="container detail-quote-inner">
+          <div><p className="eyebrow">Start your project</p><h2>Request a {service.title} estimate</h2><p>Tell us how to reach you and we’ll follow up about your plans and requirements.</p></div>
+          <div className="detail-form-card">
+            {quoteSent ? <div className="success-message">Thank you! Your request has been received.</div> : null}
+            <form onSubmit={onQuoteSubmit}>
+              <input type="hidden" name="service" value={service.title} />
+              <label>Full Name *<input name="name" required placeholder="Your full name" /></label>
+              <label>Email Address *<input name="email" required type="email" placeholder="you@example.com" /></label>
+              <label>Phone Number *<input name="phone" required type="tel" placeholder="Your phone number" /></label>
+              <button className="button button-accent form-button" type="submit">Request Estimate</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  )
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [quoteSent, setQuoteSent] = useState(false)
   const [careerSent, setCareerSent] = useState(false)
+  const [detailService, setDetailService] = useState(() => services.find((service) => `#/${service.id}` === window.location.hash))
+
+  useEffect(() => {
+    const updateRoute = () => {
+      setDetailService(services.find((service) => `#/${service.id}` === window.location.hash))
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', updateRoute)
+    return () => window.removeEventListener('hashchange', updateRoute)
+  }, [])
 
   const closeMenu = () => setMenuOpen(false)
 
@@ -99,7 +196,7 @@ function App() {
         <div className="container nav-wrap">
           <a className="brand" href="#home" aria-label="Roof & Detail home" onClick={closeMenu}>
             <span className="brand-mark"><Icon name="roof" size={30} /></span>
-            <span className="brand-copy"><strong>ROOF &amp; DETAIL</strong><small>SERVICES</small></span>
+            <span className="brand-copy"><strong>ROOF TAKE-OFFS</strong><small>MEASUREMENT SERVICES</small></span>
           </a>
           <button className="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
             <span></span><span></span><span></span>
@@ -116,13 +213,13 @@ function App() {
         </div>
       </header>
 
-      <main>
+      {detailService ? <ServiceDetail service={detailService} onQuoteSubmit={submitQuote} quoteSent={quoteSent} /> : <main>
         <section className="hero" id="home">
           <div className="hero-overlay"></div>
           <div className="container hero-content">
             <div className="hero-badge"><span></span> Trusted roofing professionals</div>
-            <h1>Dependable Roofing.<br /><em>Lasting Protection.</em></h1>
-            <p>Quality workmanship for residential and commercial properties. Serving homeowners and businesses with care, safety, and clear communication.</p>
+            <h1>Accurate Take-Offs.<br /><em>Confident Projects.</em></h1>
+            <p>Fast, accurate roofing and cladding measurements, material calculations, and estimates for residential and commercial projects.</p>
             <div className="hero-actions">
               <a className="button button-accent" href="#quote">Request a Free Estimate</a>
               <a className="text-link" href="#services">Explore our services <span aria-hidden="true">→</span></a>
@@ -148,7 +245,7 @@ function App() {
             <div className="about-copy">
               <p className="eyebrow">About our company</p>
               <h2>Built on quality.<br />Driven by <em>customer care.</em></h2>
-              <p>We provide dependable roofing and detailing services through quality workmanship, reliable service, and customer satisfaction. Every project begins with understanding your needs and ends with careful attention to detail.</p>
+              <p>We provide dependable roofing and cladding take-off services through careful measurements, clear material calculations, and responsive communication. Every project begins with understanding your plans and requirements.</p>
               <div className="purpose-grid">
                 <article><span>01</span><div><h3>Our Aim</h3><p>Deliver practical solutions that protect your property and exceed expectations.</p></div></article>
                 <article><span>02</span><div><h3>Our Vision</h3><p>Become a trusted provider known for durable results and professional standards.</p></div></article>
@@ -161,8 +258,8 @@ function App() {
         <section className="section services-section" id="services">
           <div className="container">
             <div className="section-heading">
-              <div><p className="eyebrow">What we do</p><h2>Our roofing <em>services</em></h2></div>
-              <p>From routine maintenance to complete replacements, we help protect what matters most.</p>
+              <div><p className="eyebrow">What we do</p><h2>Roofing &amp; cladding <em>take-offs</em></h2></div>
+              <p>Accurate measurements and clear material schedules for your roofing and cladding projects.</p>
             </div>
             <div className="service-grid">
               {services.map((service) => (
@@ -170,7 +267,8 @@ function App() {
                   <div className="service-icon"><Icon name={service.icon} size={30} /></div>
                   <h3>{service.title}</h3>
                   <p>{service.text}</p>
-                  <a href="#quote" aria-label={`Request quote for ${service.title}`}>View details <span>→</span></a>
+                  <ul>{service.features.map((feature) => <li key={feature}><Icon name="check" size={18} />{feature}</li>)}</ul>
+                  <a className="service-details-link" href={`#/${service.id}`} aria-label={`Learn more about ${service.title}`}>Learn More <span>→</span></a>
                 </article>
               ))}
             </div>
@@ -264,19 +362,19 @@ function App() {
             <a className="button button-accent" href="#quote">Request an Estimate</a>
           </div>
         </section>
-      </main>
+      </main>}
 
       <footer className="site-footer" id="contact">
         <div className="container footer-grid">
           <div className="footer-brand">
-            <a className="brand brand-light" href="#home"><span className="brand-mark"><Icon name="roof" size={30} /></span><span className="brand-copy"><strong>ROOF &amp; DETAIL</strong><small>SERVICES</small></span></a>
-            <p>Professional roofing and detailing services focused on dependable results and customer satisfaction.</p>
+            <a className="brand brand-light" href="#home"><span className="brand-mark"><Icon name="roof" size={30} /></span><span className="brand-copy"><strong>ROOF TAKE-OFFS</strong><small>MEASUREMENT SERVICES</small></span></a>
+            <p>Accurate roofing and cladding measurements, material calculations, and estimates for your next project.</p>
           </div>
           <div><h3>Company</h3><a href="#about">About Us</a><a href="#services">Our Services</a><a href="#projects">Projects</a><a href="#careers">Careers</a></div>
-          <div><h3>Services</h3><a href="#services">Roof Installation</a><a href="#services">Roof Repair</a><a href="#services">Waterproofing</a><a href="#services">Maintenance</a></div>
+          <div><h3>Services</h3><a href="#/roofing-take-offs">Roofing Take-Offs</a><a href="#/cladding-take-offs">Cladding Take-Offs</a></div>
           <div><h3>Contact</h3><p><Icon name="phone" size={17} /> +91 XXXXX XXXXX</p><p><Icon name="mail" size={17} /> info@roofanddetail.com</p><p><Icon name="pin" size={17} /> Your City &amp; Service Area</p></div>
         </div>
-        <div className="container footer-bottom"><span>© {currentYear} Roof &amp; Detail Services. All rights reserved.</span><div><a href="#privacy">Privacy Policy</a><a href="#contact">Terms</a></div></div>
+        <div className="container footer-bottom"><span>© {currentYear} Roof Take-Off Services. All rights reserved.</span><div><a href="#privacy">Privacy Policy</a><a href="#contact">Terms</a></div></div>
       </footer>
     </>
   )

@@ -1,7 +1,7 @@
 
-# Roof & Detail Services Website
+# Roofing & Cladding Take-Off Services Website
 
-A responsive React + Vite business website for roofing and detailing services.
+A responsive React + Vite website for roofing and cladding take-off services.
 
 ## Local Setup
 
@@ -23,6 +23,8 @@ npm run preview
 
 - Responsive navigation and mobile menu
 - Hero, company purpose, services, projects, and careers sections
+- Dedicated Roofing Take-Offs and Cladding Take-Offs detail pages
+- Report scope information and service-specific estimate forms
 - Request-a-quote form with client-side validation
 - Job application form with resume file selection
 - Navy and safety-orange business theme
@@ -34,7 +36,7 @@ Replace the placeholder:
 
 - Company name and contact details
 - Logo and official service-area copy
-- Service list and project photos
+- Project photos and verified completed-work details
 - Careers positions and resume retention policy
 - Social profile links
 - Privacy and terms content
